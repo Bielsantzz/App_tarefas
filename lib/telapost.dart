@@ -16,7 +16,7 @@ class _TelaPostState extends State<TelaPost> {
 
 void fazerPost() async{
   final respostasServidor = await http.post(
-    Uri.parse("http://10.109.72.11:3000/tarefas"),
+    Uri.parse("https://json-serverds19.onrender.com/tarefas"),
     headers: {"Content-Type":"application/json"},
     body: jsonEncode({
       "nome": valorDigitado.text

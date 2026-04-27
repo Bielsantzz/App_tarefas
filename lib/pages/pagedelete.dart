@@ -21,7 +21,7 @@ class _TeladeleteState extends State<Teladelete> {
   }
 
   void fazerGet() async{
-    final respostasServidor = await http.get(Uri.parse("http://10.109.72.11:3000/tarefas"));
+    final respostasServidor = await http.get(Uri.parse("https://json-serverds19.onrender.com/tarefas"));
     if (respostasServidor.statusCode == 200){
       final dados = jsonDecode(respostasServidor.body);
       setState(() {
@@ -32,7 +32,7 @@ class _TeladeleteState extends State<Teladelete> {
 
 
   void fazerDelete(final id) async {
-    final respostasServidor = await http.delete(Uri.parse("http://10.109.72.11:3000/tarefas/$id"));
+    final respostasServidor = await http.delete(Uri.parse("https://json-serverds19.onrender.com/tarefas/$id"));
 
     if (respostasServidor.statusCode == 200 || respostasServidor.statusCode == 204){
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Dado Apagado com sucesso!")));

@@ -1,7 +1,8 @@
 import 'dart:convert';
 
 import 'package:apptarefas/pages/pagedelete.dart';
-import 'package:apptarefas/pages/pagedelete.dart';
+import 'package:apptarefas/pages/telalocal.dart';
+import 'package:apptarefas/pages/telaput.dart';
 import 'package:apptarefas/telapost.dart';
 import 'package:flutter/material.dart';
 import  "package:http/http.dart" as http;
@@ -17,7 +18,7 @@ class _TelaGetState extends State<TelaGet> {
   String resultado = ""; //variavel para receber a tarefa
 
   void fazerGet() async {
-    final respostasServidor = await http.get(Uri.parse("http://10.109.72.11:3000/tarefas"));
+    final respostasServidor = await http.get(Uri.parse("https://json-serverds19.onrender.com/tarefas"));
     if(respostasServidor.statusCode == 200){
       final dados = jsonDecode(respostasServidor.body);
       setState(() {
@@ -50,15 +51,35 @@ Widget build(BuildContext context) {
             child: Text("ir para delete"),
           ),
 
-          TextButton(
-            onPressed: (){
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => TelaPost()),
-              );
-            },
-            child: Text("ir para post"),
-          ),
+                      TextButton(
+                        onPressed: (){
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (context) => TelaPost()),
+                          );
+                        },
+                        child: Text("ir para post"),
+                      ),
+
+                      TextButton(
+                        onPressed: (){
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (context) => Telaput()),
+                          );
+                        },
+                        child: Text("ir para Put"),
+                      ),
+
+                      TextButton(
+                        onPressed: (){
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (context) => Telalocal()),
+                          );
+                        },
+                        child: Text("ir para Local"),
+                      ),
         ],
       ),
     ),
